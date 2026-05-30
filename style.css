@@ -1,0 +1,90 @@
+.blink {
+  animation: blink 500ms linear infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+
+  49% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+.red {
+  background-color: red;
+}
+.green {
+  background-color: green;
+}
+.blue {
+  background-color: blue;
+}
+.yellow {
+  background-color: yellow;
+}
+.orange {
+  background-color: orange;
+}
+#game-board {position:relative}
+#colors-header div {
+    width: 50px;
+    height: 50px;
+    display: inline-block;
+    margin: 5px;
+    border: 1px solid #000;
+}
+
+/* את הקודים הבאים נתתי לJPT!! */
+/* לוח המשחק הופך לרשת מסודרת */
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 עמודות שוות */
+    gap: 15px;                             /* רווח בין הכפתורים */
+    padding: 20px;
+    max-width: 600px;                      /* הגבלת רוחב הלוח */
+    margin: 0 auto;                        /* מרכוז הלוח */
+}
+
+/* עיצוב הכפתורים שיהיו עגולים וזהים */
+#game-board button {
+    aspect-ratio: 1 / 1;      /* מבטיח שהכפתור יהיה ריבוע מושלם */
+    border-radius: 50%;       /* הופך את הריבוע לעיגול */
+    border: 2px solid #eee;   /* מסגרת עדינה */
+    background-color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: transform 0.2s;
+}
+
+/* עיצוב התמונה בתוך הכפתור */
+#game-board button img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;      /* שומר על פרופורציות התמונה */
+}
+
+/* עיצוב הריבועים העליונים (הצבעים להבהוב) */
+#colors-header {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#colors-header div {
+    width: 60px;
+    height: 80px;
+    border-radius: 15px; /* פינות מעוגלות כמו בתמונה */
+}
